@@ -39,13 +39,11 @@ export default function App() {
       <Stack.Navigator initialRouteName={savedName ? "Chat" : "Login"}>
         <Stack.Screen name="Login" component={LoginScreen} />
 
-        {/* ⬇⬇ INI yang kamu tanyakan */}
         <Stack.Screen
           name="Chat"
           component={ChatScreen}
           initialParams={savedName ? { name: savedName } : undefined}
         />
-        {/* ⬆⬆ posisi tepatnya di sini */}
       </Stack.Navigator>
     </NavigationContainer>
   );

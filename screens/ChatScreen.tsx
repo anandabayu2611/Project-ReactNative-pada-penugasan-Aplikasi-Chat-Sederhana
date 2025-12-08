@@ -40,7 +40,7 @@ export default function ChatScreen({ route, navigation }: Props) {
   const [message, setMessage] = useState<string>("");
   const [loadedFromLocal, setLoadedFromLocal] = useState<boolean>(false);
 
-  // ---------- LOGOUT ----------
+  //  LOGOUT 
   const logout = async () => {
     await AsyncStorage.removeItem("savedName");
     navigation.reset({
@@ -49,7 +49,7 @@ export default function ChatScreen({ route, navigation }: Props) {
     });
   };
 
-  // ---------- 1. LOAD OFFLINE ----------
+  // LOAD OFFLINE 
   useEffect(() => {
     const loadOffline = async () => {
       try {
@@ -61,7 +61,7 @@ export default function ChatScreen({ route, navigation }: Props) {
     loadOffline();
   }, []);
 
-  // ---------- 2. LISTEN FIRESTORE (ONLINE) ----------
+  // LISTEN FIRESTORE (ONLINE)
   useEffect(() => {
     if (!loadedFromLocal) return; // pastikan offline load selesai dulu
 
@@ -87,7 +87,7 @@ export default function ChatScreen({ route, navigation }: Props) {
     return () => unsub();
   }, [loadedFromLocal]);
 
-  // ---------- SEND TEXT ----------
+  // SEND TEXT 
   const sendText = async () => {
     if (!message.trim()) return;
 
@@ -105,7 +105,7 @@ export default function ChatScreen({ route, navigation }: Props) {
     setMessage("");
   };
 
-  // ---------- SEND IMAGE ----------
+  // SEND IMAGE
   const sendImage = () => {
     launchImageLibrary({ mediaType: "photo" }, async (res) => {
       const uri = res?.assets?.[0]?.uri;
